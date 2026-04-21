@@ -1,101 +1,101 @@
-import Image from "next/image";
+import Link from 'next/link'
+import Image from 'next/image'
+import { PLANES } from '@/lib/planes'
 
-export default function Home() {
+function PlanCardRef({ plan }: { plan: typeof PLANES[0] }) {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className={`relative rounded-2xl p-6 border ${
+      plan.destacado
+        ? 'border-primary bg-primary/10'
+        : 'border-white/10 bg-dark-2'
+    }`}>
+      {plan.destacado && (
+        <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
+          MÁS POPULAR
+        </span>
+      )}
+      <div className="text-4xl font-black text-white mb-1">
+        {plan.velocidad >= 1000
+          ? `${plan.velocidad / 1000} Gbps`
+          : `${plan.velocidad} Mbps`}
+      </div>
+      <p className="text-white/60 text-sm mb-4">{plan.descripcion}</p>
+      <div className="mb-1">
+        <span className="text-3xl font-bold text-primary">S/{plan.precioPromo.toFixed(2)}</span>
+        <span className="text-white/50 text-sm">/mes</span>
+      </div>
+      <p className="text-white/40 text-xs mb-1">
+        Primeros 4 meses · luego S/{plan.precioNormal.toFixed(2)}/mes
+      </p>
+      <p className="text-accent text-xs font-semibold">Instalación incluida</p>
     </div>
-  );
+  )
+}
+
+export default function HomePage() {
+  return (
+    <main className="min-h-screen bg-dark">
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-dark/90 backdrop-blur border-b border-white/10">
+        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+          <Image
+            src="/images/logo-mifibra.png"
+            alt="MiFibra"
+            width={140}
+            height={40}
+            className="object-contain"
+          />
+          <Link
+            href="/contratar"
+            className="bg-primary hover:bg-primary-dark text-white font-bold px-5 py-2 rounded-full text-sm transition-colors"
+          >
+            Contratar ahora
+          </Link>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section className="pt-32 pb-20 px-4 text-center">
+        <div className="inline-flex items-center gap-2 bg-accent/10 border border-accent/30 rounded-full px-4 py-2 mb-6">
+          <span className="text-accent text-sm font-semibold">🏆 Ookla Speedtest Awards 2025</span>
+        </div>
+        <h1 className="text-5xl md:text-7xl font-black text-white mb-4 leading-tight">
+          Internet de fibra<br/>
+          <span className="text-primary">más rápido de Perú</span>
+        </h1>
+        <p className="text-white/60 text-xl mb-4 max-w-2xl mx-auto">
+          Simétrico, estable, sin cortes. Disponible en Lima, Trujillo, Chiclayo, Piura y Lambayeque.
+        </p>
+        <p className="text-white/40 text-sm mb-10">
+          4 meses de promoción · sin permanencia · instalación gratis
+        </p>
+        <Link
+          href="/contratar"
+          className="inline-block bg-primary hover:bg-primary-dark text-white font-black text-lg px-10 py-4 rounded-full transition-colors shadow-lg shadow-primary/30"
+        >
+          Ver mi oferta personalizada →
+        </Link>
+      </section>
+
+      {/* Plan reference cards */}
+      <section className="max-w-6xl mx-auto px-4 pb-24">
+        <p className="text-center text-white/40 text-sm mb-8 uppercase tracking-widest">
+          Planes disponibles — tu oferta exacta depende de tu dirección
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PLANES.map(plan => (
+            <PlanCardRef key={plan.id} plan={plan} />
+          ))}
+        </div>
+        <div className="text-center mt-10">
+          <Link
+            href="/contratar"
+            className="inline-block bg-primary hover:bg-primary-dark text-white font-bold px-8 py-3 rounded-full transition-colors"
+          >
+            Ver mi oferta personalizada →
+          </Link>
+        </div>
+      </section>
+    </main>
+  )
 }
