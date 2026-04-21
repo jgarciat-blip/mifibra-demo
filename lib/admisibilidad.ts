@@ -23,8 +23,11 @@ export function calcularInstalacion(
 }
 
 export function filtrarPlanes(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   zona: ZonaTipo,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   scoring: ScoringTipo,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   tipoVenta: TipoVenta
 ): Plan[] {
   return PLANES
