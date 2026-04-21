@@ -2,9 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Leaflet requires its own CSS loaded globally */
-@import 'leaflet/dist/leaflet.css';
-
 html {
   scroll-behavior: smooth;
 }
