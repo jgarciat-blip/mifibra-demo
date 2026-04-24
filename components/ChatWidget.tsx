@@ -46,16 +46,24 @@ export function ChatWidget() {
     <>
       <button
         onClick={() => setOpen(o => !o)}
-        className="fixed bottom-20 right-4 z-40 bg-primary hover:bg-primary-dark text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/30 transition-colors"
+        className="fixed bottom-4 right-4 z-40 bg-primary hover:bg-primary-dark text-white w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-lg shadow-primary/30 transition-colors"
         aria-label="Abrir chat"
       >
-        {open ? '×' : '💬'}
+        {open ? '×' : (
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-6 h-6">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+        )}
       </button>
 
       {open && (
-        <div className="fixed bottom-36 right-4 z-40 w-80 bg-dark-2 border border-white/10 rounded-2xl shadow-xl flex flex-col overflow-hidden">
+        <div className="fixed bottom-20 right-4 left-4 sm:left-auto sm:w-80 z-40 bg-white border border-gray-200 rounded-2xl shadow-xl flex flex-col overflow-hidden">
           <div className="bg-primary px-4 py-3 flex items-center gap-3">
-            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center text-sm">🤖</div>
+            <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-white">
+                  <circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/>
+                </svg>
+              </div>
             <div>
               <p className="text-white font-bold text-sm">Asistente MiFibra</p>
               <p className="text-white/70 text-xs">Responde en segundos</p>
@@ -68,7 +76,7 @@ export function ChatWidget() {
                 <div className={`max-w-[80%] rounded-xl px-3 py-2 text-sm ${
                   msg.from === 'user'
                     ? 'bg-primary text-white'
-                    : 'bg-dark text-white/80'
+                    : 'bg-gray-100 text-gray-700'
                 }`}>
                   {msg.text}
                 </div>
@@ -76,7 +84,7 @@ export function ChatWidget() {
             ))}
             {typing && (
               <div className="flex justify-start">
-                <div className="bg-dark rounded-xl px-3 py-2 text-white/50 text-sm">
+                <div className="bg-gray-100 rounded-xl px-3 py-2 text-gray-400 text-sm">
                   Escribiendo...
                 </div>
               </div>
@@ -84,12 +92,12 @@ export function ChatWidget() {
             <div ref={bottomRef} />
           </div>
 
-          <div className="p-3 border-t border-white/10 space-y-2">
+          <div className="p-3 border-t border-gray-100 space-y-2">
             {FAQS.map(faq => (
               <button
                 key={faq.q}
                 onClick={() => sendFaq(faq)}
-                className="w-full text-left text-xs text-white/60 hover:text-primary bg-dark hover:bg-primary/10 border border-white/10 hover:border-primary/30 rounded-lg px-3 py-2 transition-colors"
+                className="w-full text-left text-xs text-gray-600 hover:text-primary bg-gray-50 hover:bg-primary/10 border border-gray-200 hover:border-primary/30 rounded-lg px-3 py-2 transition-colors"
               >
                 {faq.q}
               </button>
@@ -100,7 +108,7 @@ export function ChatWidget() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full bg-whatsapp hover:bg-green-600 text-white text-xs font-bold py-2 rounded-lg transition-colors"
             >
-              💬 Hablar con un asesor
+              Hablar con un asesor
             </a>
           </div>
         </div>

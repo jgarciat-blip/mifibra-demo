@@ -29,33 +29,38 @@ export function PagoPlin({ monto, onApproved }: Props) {
   const sec = (segundos % 60).toString().padStart(2, '0')
 
   return (
-    <div className="text-center">
-      <div className="inline-block bg-[#00A9E0] rounded-2xl p-6 mb-4">
-        <div className="w-48 h-48 bg-white rounded-xl grid grid-cols-7 gap-0.5 p-2">
-          {Array.from({ length: 49 }).map((_, i) => (
-            <div
-              key={i}
-              className={`rounded-sm ${
-                [0,2,4,6,8,12,14,16,18,20,24,28,30,32,36,40,42,44,46,48,7,21,35].includes(i)
-                  ? 'bg-[#00A9E0]'
-                  : 'bg-transparent'
-              }`}
-            />
-          ))}
-        </div>
+    <div className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-[#00A9E0] px-6 py-4 flex items-center justify-between">
+        <span className="text-white font-bold text-lg">Plin</span>
+        <span className="text-white/80 text-sm">S/{monto.toFixed(2)}</span>
       </div>
-      <p className="text-white font-bold text-xl mb-1">S/{monto.toFixed(2)}</p>
-      <p className="text-white/50 text-sm mb-4">Escanea con tu app Plin</p>
-      {aprobando ? (
-        <div className="bg-accent/20 border border-accent/40 rounded-xl p-4 text-accent font-bold animate-pulse">
-          ✅ Pago confirmado — redirigiendo...
+      <div className="p-6 text-center">
+        <div className="inline-block bg-[#00A9E0] rounded-2xl p-5 mb-4">
+          <div className="w-44 h-44 bg-white rounded-xl grid grid-cols-7 gap-0.5 p-2">
+            {Array.from({ length: 49 }).map((_, i) => (
+              <div
+                key={i}
+                className={`rounded-sm ${
+                  [0,2,4,6,8,12,14,16,18,20,24,28,30,32,36,40,42,44,46,48,7,21,35].includes(i)
+                    ? 'bg-[#00A9E0]'
+                    : 'bg-transparent'
+                }`}
+              />
+            ))}
+          </div>
         </div>
-      ) : (
-        <div className="bg-dark-2 border border-white/10 rounded-xl p-3">
-          <p className="text-white/40 text-xs mb-1">El QR expira en</p>
-          <p className="text-[#00A9E0] font-mono text-2xl font-bold">{min}:{sec}</p>
-        </div>
-      )}
+        <p className="text-gray-500 text-sm mb-4">Escanea con tu app Plin · <strong className="text-gray-900">S/{monto.toFixed(2)}</strong></p>
+        {aprobando ? (
+          <div className="bg-primary/10 border border-primary/30 rounded-xl p-4 text-primary font-bold">
+            ✅ Pago confirmado — redirigiendo...
+          </div>
+        ) : (
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-3">
+            <p className="text-gray-400 text-xs mb-1">El QR expira en</p>
+            <p className="text-[#00A9E0] font-mono text-2xl font-bold">{min}:{sec}</p>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

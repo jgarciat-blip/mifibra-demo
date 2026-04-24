@@ -77,9 +77,9 @@ export function MapaCobertura({ ciudad, markerPos, onMapClick }: Props) {
       <GeoJSON
         data={geoJsonData}
         style={(feature) => ({
-          fillColor: feature?.properties.tipo === 'verde' ? '#1ebe5b' : '#FF0091',
+          fillColor: feature?.properties.tipo === 'verde' ? '#3b82f6' : '#FF0091',
           fillOpacity: 0.35,
-          color: feature?.properties.tipo === 'verde' ? '#1ebe5b' : '#FF0091',
+          color: feature?.properties.tipo === 'verde' ? '#3b82f6' : '#FF0091',
           weight: 2,
         })}
       />

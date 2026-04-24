@@ -25,6 +25,7 @@ export interface WizardData {
 }
 
 const STORAGE_KEY = 'mifibra_wizard'
+const STEP_KEY = 'mifibra_wizard_step'
 
 const defaultData: WizardData = {
   nombre: '', telefono: '', email: '', ciudad: '',
@@ -52,12 +53,17 @@ export function WizardProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
-    if (saved) {
-      try {
-        const parsed = JSON.parse(saved)
-        setData(prev => ({ ...prev, ...parsed }))
-      } catch {}
-    }
+    const parsed = saved ? JSON.parse(saved) : {}
+    const params = new URLSearchParams(window.location.search)
+    const planFromUrl = params.get('plan')
+    setData(prev => ({
+      ...prev,
+      ...parsed,
+      ...(planFromUrl ? { planId: planFromUrl } : {}),
+    }))
+    // Restore step — but not confirmation step (6)
+    const savedStep = parseInt(localStorage.getItem(STEP_KEY) ?? '1', 10)
+    if (savedStep > 1 && savedStep < 6) setStep(savedStep)
   }, [])
 
   const updateData = (partial: Partial<WizardData>) => {
@@ -68,11 +74,12 @@ export function WizardProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  const nextStep = () => setStep(s => Math.min(s + 1, 6))
-  const prevStep = () => setStep(s => Math.max(s - 1, 1))
-  const goToStep = (n: number) => setStep(n)
+  const nextStep = () => setStep(s => { const n = Math.min(s + 1, 6); localStorage.setItem(STEP_KEY, String(n)); return n })
+  const prevStep = () => setStep(s => { const n = Math.max(s - 1, 1); localStorage.setItem(STEP_KEY, String(n)); return n })
+  const goToStep = (n: number) => { localStorage.setItem(STEP_KEY, String(n)); setStep(n) }
   const reset = () => {
     localStorage.removeItem(STORAGE_KEY)
+    localStorage.removeItem(STEP_KEY)
     setData(defaultData)
     setStep(1)
   }

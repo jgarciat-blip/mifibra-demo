@@ -1,4 +1,3 @@
-// components/wizard/StepConfirmacion.tsx
 'use client'
 import { useWizard } from './WizardContext'
 import { PLANES } from '@/lib/planes'
@@ -25,43 +24,43 @@ export function StepConfirmacion() {
 
   return (
     <div className="text-center">
-      <div className="w-24 h-24 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-6 text-5xl">
+      <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-5xl">
         ✅
       </div>
 
-      <h2 className="text-4xl font-black text-white mb-2">¡Todo listo!</h2>
-      <p className="text-white/50 mb-8">Tu orden ha sido registrada con éxito.</p>
+      <h2 className="text-3xl sm:text-4xl font-black text-gray-900 mb-2">¡Todo listo!</h2>
+      <p className="text-gray-500 mb-8">Tu orden ha sido registrada con éxito.</p>
 
-      <div className="bg-dark-2 border border-white/10 rounded-2xl p-6 text-left mb-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <span className="text-white/50 text-sm">Nº de orden</span>
+      <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-6 text-left mb-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-gray-100 pb-4">
+          <span className="text-gray-500 text-sm">Nº de orden</span>
           <span className="text-primary font-mono font-bold text-lg">{data.ordenId}</span>
         </div>
         {plan && (
           <div className="flex items-center justify-between">
-            <span className="text-white/50 text-sm">Plan contratado</span>
-            <span className="text-white font-semibold">
+            <span className="text-gray-500 text-sm">Plan contratado</span>
+            <span className="text-gray-900 font-semibold">
               {plan.velocidad >= 1000 ? `${plan.velocidad / 1000} Gbps` : `${plan.velocidad} Mbps`}
               {' '}· S/{plan.precioPromo.toFixed(2)}/mes
             </span>
           </div>
         )}
         <div className="flex items-center justify-between">
-          <span className="text-white/50 text-sm">Titular</span>
-          <span className="text-white font-semibold">{data.nombre}</span>
+          <span className="text-gray-500 text-sm">Titular</span>
+          <span className="text-gray-900 font-semibold">{data.nombre}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-white/50 text-sm">Fecha de instalación</span>
-          <span className="text-white font-semibold capitalize">{fechaInstalacion}</span>
+          <span className="text-gray-500 text-sm">Fecha de instalación</span>
+          <span className="text-gray-900 font-semibold capitalize">{fechaInstalacion}</span>
         </div>
         <div className="flex items-center justify-between">
-          <span className="text-white/50 text-sm">Horario</span>
-          <span className="text-white font-semibold">{data.horario}</span>
+          <span className="text-gray-500 text-sm">Horario</span>
+          <span className="text-gray-900 font-semibold">{data.horario}</span>
         </div>
       </div>
 
-      <p className="text-white/40 text-sm mb-6">
-        Te enviamos un correo de confirmación a <span className="text-white">{data.email}</span>
+      <p className="text-gray-400 text-sm mb-6">
+        Te enviamos un correo de confirmación a <span className="text-gray-700 font-medium">{data.email}</span>
       </p>
 
       <a
@@ -70,12 +69,12 @@ export function StepConfirmacion() {
         rel="noopener noreferrer"
         className="flex items-center justify-center gap-3 w-full bg-whatsapp hover:bg-green-600 text-white font-bold py-4 rounded-xl transition-colors mb-4"
       >
-        <span>📲</span> Confirmar por WhatsApp
+        Confirmar por WhatsApp
       </a>
 
       <button
         onClick={reset}
-        className="text-white/40 hover:text-white text-sm"
+        className="text-gray-400 hover:text-gray-700 text-sm"
       >
         Volver al inicio
       </button>

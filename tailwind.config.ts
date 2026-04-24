@@ -10,7 +10,6 @@ const config: Config = {
       colors: {
         primary: '#FF0091',
         'primary-dark': '#cc0074',
-        accent: '#1ebe5b',
         dark: '#141414',
         'dark-2': '#1c1c1c',
         whatsapp: '#25D366',
